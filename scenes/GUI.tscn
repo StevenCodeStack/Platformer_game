@@ -1,0 +1,161 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8gh2p42iqc2s"]
+
+[ext_resource type="FontFile" uid="uid://pcsw8prkdk8l" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="1_q7530"]
+
+[sub_resource type="Animation" id="Animation_jbthi"]
+resource_name = "animation"
+length = 0.2
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 1, 0, 1), Color(1, 0.74902, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:theme_override_colors/font_shadow_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 0.74902, 0, 1), Color(1, 1, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:theme_override_colors/font_outline_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 0.74902, 0, 1), Color(1, 1, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5j4t3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:theme_override_colors/font_shadow_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.74902, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:theme_override_colors/font_outline_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.74902, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_womn8"]
+_data = {
+&"RESET": SubResource("Animation_5j4t3"),
+&"animation": SubResource("Animation_jbthi")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jbthi"]
+bg_color = Color(0, 0, 0, 0.470588)
+
+[node name="GUI" type="CanvasLayer"]
+
+[node name="Score" type="Label" parent="."]
+z_index = 1
+offset_left = 35.0
+offset_top = 30.0
+offset_right = 79.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.909804, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.447059, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.764706, 0, 1)
+theme_override_fonts/font = ExtResource("1_q7530")
+theme_override_font_sizes/font_size = 16
+text = "0/0"
+metadata/_edit_use_anchors_ = true
+
+[node name="Victory" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -204.0
+offset_top = -32.0
+offset_right = 204.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.74902, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.74902, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("1_q7530")
+theme_override_font_sizes/font_size = 64
+text = "YOU WIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Victory"]
+libraries = {
+&"": SubResource("AnimationLibrary_womn8")
+}
+autoplay = "animation"
+
+[node name="Death" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -607.0
+offset_top = -53.0
+offset_right = 607.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_q7530")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_jbthi")
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1

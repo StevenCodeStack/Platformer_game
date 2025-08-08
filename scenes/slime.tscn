@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3 uid="uid://skmwfl7vcj3"]
+
+[ext_resource type="Texture2D" uid="uid://d4nktgaqm06rt" path="res://assets/sprites/slime_green.png" id="1_ijr27"]
+[ext_resource type="Script" uid="uid://cve3hav638guu" path="res://scripts/slime.gd" id="1_n6pvg"]
+[ext_resource type="PackedScene" uid="uid://bn1n785e8qod" path="res://scenes/kill_zone.tscn" id="2_7kyaj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijr27"]
+atlas = ExtResource("1_ijr27")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kyaj"]
+atlas = ExtResource("1_ijr27")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1e2r"]
+atlas = ExtResource("1_ijr27")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xw7y"]
+atlas = ExtResource("1_ijr27")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sk0li"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijr27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kyaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1e2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xw7y")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k1e2r"]
+size = Vector2(10, 14)
+
+[node name="Slime" type="Node2D"]
+script = ExtResource("1_n6pvg")
+
+[node name="SlimeSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_sk0li")
+autoplay = "default"
+
+[node name="KillZone" parent="." instance=ExtResource("2_7kyaj")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_k1e2r")
+
+[node name="RayRight" type="RayCast2D" parent="."]
+position = Vector2(0, 6)
+target_position = Vector2(11, -1)
+
+[node name="RayLeft" type="RayCast2D" parent="."]
+position = Vector2(0, 6)
+target_position = Vector2(-11, 0)
